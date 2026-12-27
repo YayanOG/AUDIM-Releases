@@ -9,7 +9,7 @@
 ### Native Hi-Res Audio Player for Android & Windows · `FOLD v2.0.2` Engine
 
 <p>
-  <img src="https://img.shields.io/badge/Version-v1.2.2-00E676?style=for-the-badge" alt="AUDIM v1.2.2" />
+  <img src="https://img.shields.io/badge/Version-v1.3.0-00E676?style=for-the-badge" alt="AUDIM v1.3.0" />
   <img src="https://img.shields.io/badge/FOLD%20Engine-v2.0.2-00E5FF?style=for-the-badge" alt="FOLD Engine v2.0.2" />
   <img src="https://img.shields.io/badge/Android-ARM64%20NEON-18191C?style=for-the-badge&logo=android&logoColor=00E676" alt="Android ARM64 NEON" />
   <img src="https://img.shields.io/badge/Windows-x64%20WASAPI%20Exclusive-18191C?style=for-the-badge&logo=windows&logoColor=00E5FF" alt="Windows x64 WASAPI Exclusive" />
@@ -51,8 +51,11 @@ Its **C++17** core (`ARM64 NEON` on Android and `AVX2 / FMA` on Windows x64) rea
 - **Bit-Perfect Transparency vs. Optional Synthesis:**
   - In **Bit-Perfect** mode or when playing *lossless* audio (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`**, or **Hi-Res (`>48 kHz` or `≥24-bit`)** streams, the chain remains `100%` free of artificial synthesis.
   - Exclusively for lossy tracks (`MP3`, `AAC`, `Opus`, `Ogg Vorbis`), the optional **AI Reconstruction** module (disabled by default on Android and Windows x64, explicitly labeled as **artificial / non-audiophile**) estimates high frequencies (`>13.5 kHz`) with an HD comparative spectrogram (`0.0%` CPU when off).
-- **OLED Interface, Library & GPU Visualization:**
-  - Dynamic ambient backdrops synced to cover art, continuous **WaveSeekbar** centered beneath Play/Pause, 17+ library categories with smart disc/track-number sorting in **Albums**, synchronized lyrics (`.lrc`), and GPU-reactive visualizers.
+- **OLED Interface, Global i18n, Library & GPU Visualization:**
+  - **33 languages** with automatic OS locale detection (`Auto`) and native endonym picker (**RTL-safe**: audio/DSP visuals remain strictly `LTR`).
+  - **Redesigned spacious Library UI** with bolder category glyphs (`48 dp` / `46–48 px`), generous row breathing room, and chunkier bottom navigation icons, plus an **optional AMOLED Pure Black mode (`#000000`)** in **Settings → Appearance** (default `OFF`).
+  - **Repaired library scanner & deleted-file pruning** (Android & Windows): automatic rescan reconciliation and manual *"Remove deleted files from library"* now reliably evict deleted `.fold`, `.flex`, and standard audio tracks while safely preserving unmounted removable volumes.
+  - Dynamic ambient backdrops synced to cover art, continuous **WaveSeekbar** centered beneath Play/Pause, 19 library categories with smart disc/track-number sorting in **Albums**, synchronized lyrics (`.lrc`), and GPU-reactive visualizers.
 
 ---
 
@@ -66,26 +69,26 @@ Its **C++17** core (`ARM64 NEON` on Android and `AVX2 / FMA` on Windows x64) rea
 
 > **On-device encoder & standalone PC suite:** **FOLD `v2.0.2` is already operational in AUDIM** for both encoding and real-time unfolding during playback. Although the **standalone FOLD suite for PC** has not yet been released to the public, **AUDIM on Android already includes an integrated on-device Audio → FOLD encoder** (compatible with **`FLAC`**, **`WAV`**, **`AIFF`**, and **`ALAC / M4A`**).
 
-#### What is Flex (`.flex`)? — *48 kHz • up to 512 kbps*
-**Flex (`.flex` / `FLX1`, `v2.0.2`)** is the ecosystem's hybrid perceptual and parametric format (with an `O(1)` instant seek table, *gapless* playback, and embedded cover art/metadata), operating natively with a clean **`48 kHz` ceiling at up to `512 kbps`** (no spectral holes) and **native Android `.flex` file-opening intent filters** (cold and warm launch). It is designed to compress tracks into a much lighter file and decode them in real time during playback via an `MDCT/PVQ` base band + `QMF` subband stages.
+#### What is Flex (`.flex`)? — *48 kHz • up to 512 kbps (Built-in Encoder)*
+**Flex (`.flex` / `FLX1`, `v2.0.2`)** is the ecosystem's hybrid perceptual and parametric format (with an `O(1)` instant seek table, *gapless* playback, and embedded cover art/metadata), operating natively with a clean **`48 kHz` ceiling at up to `512 kbps`** (no spectral holes), a **built-in non-destructive `.flex` encoder** (`96–512 kbps`, progress & cancel) on both **Android** (Scoped Storage/SAF-safe) and **Windows x64**, and **native Android `.flex` file-opening intent filters** (cold and warm launch). It is designed to compress tracks into a much lighter file and decode them in real time during playback via an `MDCT/PVQ` base band + `QMF` subband stages.
 
 > **Note:** As a perceptual format, **`.flex` (`FLX1`)** does not replace uncompressed bit-exact lossless masters (`WAV`, `FLAC`, `FOLD`) when archival bit-identity is required.
 
 ---
 
-### Quick Installation (`v1.2.2`)
+### Quick Installation (`v1.3.0`)
 
-> **Recommendation:** If you want to experience **AUDIM** at its best, we strongly recommend trying **Android `v1.2.2`** over the Windows build first—it is the most complete, polished, and feature-rich version of the player.
+> **Recommendation:** If you want to experience **AUDIM** at its best, we strongly recommend trying **Android `v1.3.0`** over the Windows build first—it is the most complete, polished, and feature-rich version of the player.
 
 Visit the **[Releases](https://github.com/YayanOG/AUDIM-Releases/releases/latest)** tab and download the package for your platform:
 
-#### Android (`AUDIM-v1.2.2.apk`) — Recommended
-1. Download **`AUDIM-v1.2.2.apk`** on your Android phone or DAP (`arm64-v8a`, 64-bit Android).
+#### Android (`AUDIM-v1.3.0.apk`) — Recommended
+1. Download **`AUDIM-v1.3.0.apk`** on your Android phone or DAP (`arm64-v8a`, 64-bit Android).
 2. Open it from your device's file manager and allow installation from this source if prompted by the system.
 3. Grant audio storage read permission and select your music folders under **Library → Folders**.
 
-#### Windows x64 (`AUDIM-v1.2.2-Windows-x64-Setup.exe` / `.msi`)
-1. Download **`AUDIM-v1.2.2-Windows-x64-Setup.exe`** (recommended installer) or **`AUDIM-v1.2.2-Windows-x64.msi`**.
+#### Windows x64 (`AUDIM-v1.3.0-Windows-x64-Setup.exe` / `.msi`)
+1. Download **`AUDIM-v1.3.0-Windows-x64-Setup.exe`** (recommended installer) or **`AUDIM-v1.3.0-Windows-x64.msi`**.
 2. Run the installer and follow the on-screen wizard.
 3. Open **AUDIM**, add your music folders, and select **WASAPI Exclusive** in **Settings → Audio → Output** for bit-exact playback to your DAC.
 
@@ -139,8 +142,11 @@ Su núcleo **C++17** (`ARM64 NEON` en Android y `AVX2 / FMA` en Windows x64) lee
 - **Transparencia Bit-Perfect vs. Síntesis Opcional:**
   - En modo **Bit-Perfect** o al reproducir audio *lossless* (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`** o flujos **Hi-Res (`>48 kHz` o `≥24-bit`)**, la cadena se mantiene `100 %` libre de síntesis artificial.
   - Exclusivamente para pistas con pérdida (`MP3`, `AAC`, `Opus`, `Ogg Vorbis`), el módulo opcional de **Reconstrucción IA** (apagado por defecto en Android y Windows x64, señalizado explícitamente como **artificial / no audiófilo**) permite estimar altas frecuencias (`>13.5 kHz`) con espectrograma comparativo HD (`0.0 %` CPU cuando está apagado).
-- **Interfaz OLED, Biblioteca y Visualización GPU:**
-  - Fondos ambientales dinámicos sincronizados con la carátula, barra continua **WaveSeekbar** centrada bajo Play/Pausa, 17+ categorías de biblioteca con orden inteligente por número de disco/pista en **Álbumes**, letras sincronizadas (`.lrc`) y visualizadores reactivos en GPU.
+- **Interfaz OLED, i18n Global, Biblioteca y Visualización GPU:**
+  - **33 idiomas** con detección automática del sistema (`Auto`) y selector de endónimos nativos (**seguro para RTL**: los controles de audio/DSP permanecen estrictamente en `LTR`).
+  - **Interfaz de Biblioteca rediseñada y más espaciosa** con glifos más sólidos (`48 dp` / `46–48 px`), mayor aire entre filas e íconos de navegación más definidos, más **modo opcional Negro Puro AMOLED (`#000000`)** en **Ajustes → Apariencia** (apagado por defecto).
+  - **Escáner y limpieza de pistas eliminadas reparados** (Android y Windows): la reconciliación automática y la acción manual *"Limpiar pistas eliminadas"* ahora depuran de forma confiable archivos `.fold`, `.flex` y estándar borrados del disco sin afectar unidades desmontadas.
+  - Fondos ambientales dinámicos sincronizados con la carátula, barra continua **WaveSeekbar** centrada bajo Play/Pausa, 19 categorías de biblioteca con orden inteligente por número de disco/pista en **Álbumes**, letras sincronizadas (`.lrc`) y visualizadores reactivos en GPU.
 
 ---
 
@@ -154,26 +160,26 @@ Su núcleo **C++17** (`ARM64 NEON` en Android y `AVX2 / FMA` en Windows x64) lee
 
 > **Codificador integrado y suite independiente para PC:** **FOLD `v2.0.2` ya está operativo en AUDIM** tanto para codificar como para desplegar audio en tiempo real durante la reproducción. Aunque la **suite independiente de FOLD para PC** aún no ha sido liberada al público, **AUDIM en Android ya incluye un codificador Audio → FOLD integrado en el dispositivo** (compatible con **`FLAC`**, **`WAV`**, **`AIFF`** y **`ALAC / M4A`**).
 
-#### ¿Qué es Flex (`.flex`)? — *48 kHz • hasta 512 kbps*
-**Flex (`.flex` / `FLX1`, `v2.0.2`)** es el formato híbrido perceptual y paramétrico del ecosistema (con tabla de búsqueda instantánea `O(1)`, reproducción *gapless* y carátulas/metadatos embebidos), operando nativamente con techo limpio en **`48 kHz` hasta `512 kbps`** (sin huecos espectrales) y **asociación nativa de archivos `.flex` en Android** (`ACTION_VIEW` en frío y caliente). Está diseñado para comprimir canciones en archivos muchísimo más ligeros y decodificarlos en tiempo real durante la reproducción mediante una banda base `MDCT/PVQ` + etapas subbanda `QMF`.
+#### ¿Qué es Flex (`.flex`)? — *48 kHz • hasta 512 kbps (Codificador Integrado)*
+**Flex (`.flex` / `FLX1`, `v2.0.2`)** es el formato híbrido perceptual y paramétrico del ecosistema (con tabla de búsqueda instantánea `O(1)`, reproducción *gapless* y carátulas/metadatos embebidos), operando nativamente con techo limpio en **`48 kHz` hasta `512 kbps`** (sin huecos espectrales), **codificador `.flex` integrado no destructivo** (`96–512 kbps`, progreso y cancelación) en **Android** (seguro con Scoped Storage/SAF) y **Windows x64**, y **asociación nativa de archivos `.flex` en Android** (`ACTION_VIEW` en frío y caliente). Está diseñado para comprimir canciones en archivos muchísimo más ligeros y decodificarlos en tiempo real durante la reproducción mediante una banda base `MDCT/PVQ` + etapas subbanda `QMF`.
 
 > **Nota:** Al ser un formato perceptual, **`.flex` (`FLX1`)** no sustituye a los másteres *lossless* bit-exactos (`WAV`, `FLAC`, `FOLD`) cuando se busca identidad de bits de archivo.
 
 ---
 
-### Instalación Rápida (`v1.2.2`)
+### Instalación Rápida (`v1.3.0`)
 
-> **Recomendación:** Si quieres probar **AUDIM** en su mejor versión, te recomendamos encarecidamente probar **Android `v1.2.2`** por encima de la versión de Windows, ya que ofrece la experiencia más completa, pulida y avanzada del reproductor.
+> **Recomendación:** Si quieres probar **AUDIM** en su mejor versión, te recomendamos encarecidamente probar **Android `v1.3.0`** por encima de la versión de Windows, ya que ofrece la experiencia más completa, pulida y avanzada del reproductor.
 
 Visita la pestaña **[Releases](https://github.com/YayanOG/AUDIM-Releases/releases/latest)** y descarga el paquete correspondiente a tu plataforma:
 
-#### Android (`AUDIM-v1.2.2.apk`) — Recomendado
-1. Descarga **`AUDIM-v1.2.2.apk`** en tu teléfono o DAP Android (`arm64-v8a`, Android 64-bit).
+#### Android (`AUDIM-v1.3.0.apk`) — Recomendado
+1. Descarga **`AUDIM-v1.3.0.apk`** en tu teléfono o DAP Android (`arm64-v8a`, Android 64-bit).
 2. Ábrelo desde el gestor de archivos del dispositivo y autoriza la instalación de aplicaciones de origen conocido si el sistema lo solicita.
 3. Concede permiso de lectura de almacenamiento de audio y selecciona tus carpetas de música en **Biblioteca → Carpetas**.
 
-#### Windows x64 (`AUDIM-v1.2.2-Windows-x64-Setup.exe` / `.msi`)
-1. Descarga **`AUDIM-v1.2.2-Windows-x64-Setup.exe`** (instalador recomendado) o **`AUDIM-v1.2.2-Windows-x64.msi`**.
+#### Windows x64 (`AUDIM-v1.3.0-Windows-x64-Setup.exe` / `.msi`)
+1. Descarga **`AUDIM-v1.3.0-Windows-x64-Setup.exe`** (instalador recomendado) o **`AUDIM-v1.3.0-Windows-x64.msi`**.
 2. Ejecuta el instalador y sigue el asistente en pantalla.
 3. Abre **AUDIM**, agrega tus carpetas de música y elige **WASAPI Exclusivo** en **Ajustes → Audio → Salida** para reproducción bit-exacta hacia tu DAC.
 
