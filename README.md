@@ -6,11 +6,11 @@
 
 # AUDIM
 
-### Native Hi-Res Audio Player for Android & Windows · `FOLD v1.4.2` Engine
+### Native Hi-Res Audio Player for Android & Windows · `FOLD v2.0.2` Engine
 
 <p>
   <img src="https://img.shields.io/badge/Version-v1.2.2-00E676?style=for-the-badge" alt="AUDIM v1.2.2" />
-  <img src="https://img.shields.io/badge/FOLD%20Engine-v1.4.2-00E5FF?style=for-the-badge" alt="FOLD Engine v1.4.2" />
+  <img src="https://img.shields.io/badge/FOLD%20Engine-v2.0.2-00E5FF?style=for-the-badge" alt="FOLD Engine v2.0.2" />
   <img src="https://img.shields.io/badge/Android-ARM64%20NEON-18191C?style=for-the-badge&logo=android&logoColor=00E676" alt="Android ARM64 NEON" />
   <img src="https://img.shields.io/badge/Windows-x64%20WASAPI%20Exclusive-18191C?style=for-the-badge&logo=windows&logoColor=00E5FF" alt="Windows x64 WASAPI Exclusive" />
   <img src="https://img.shields.io/badge/License-Proprietary-FF1744?style=for-the-badge" alt="Proprietary License" />
@@ -34,23 +34,23 @@ Its **C++17** core (`ARM64 NEON` on Android and `AVX2 / FMA` on Windows x64) rea
 #### True Format Compatibility
 
 - **Lossless / Hi-Res PCM & CD Quality:**
-  - Full native support for **`FLAC`** (lossless compression with bit-exact decoding to its original PCM resolution), **`WAV`** (`RIFF` / `RF64`), **`ALAC`** (`.m4a`), and **`AIFF`** (as well as **DSD** `.dsf`, and `.dff` on Android), alongside the ecosystem's proprietary **FOLD (`v1.4.2`)** and **Flex (`.flex` / `FLX1`)** formats.
-  - Smooth handling of large, heavy masters in **`16 / 24 / 32-bit`** (integer and `IEEE Float`) and high sample rates.
+  - Full native support for **`FLAC`** (lossless compression with bit-exact decoding to its original PCM resolution), **`WAV`** (`RIFF` / `RF64`), **`ALAC`** (`.m4a`), and **`AIFF`** (as well as **DSD** `.dsf`, and `.dff` on Android), alongside the ecosystem's proprietary **FOLD (`v2.0.2`)** and **Flex (`.flex` / `FLX1`, `48 kHz / up to 512 kbps`)** formats.
+  - Smooth handling of large, heavy masters in **`16 / 24 / 32-bit`** (integer and `IEEE Float`) and high sample rates (`44.1–768 kHz`).
 - **Standard Lossy Formats:**
   - Native support for **`MP3`**, **`AAC`**, **`Opus`**, and **`Ogg Vorbis`**.
-  - Includes an **off-by-default** **AI Reconstruction** option (`>14 kHz`) on Android, **clearly labeled as artificial / non-audiophile**, which never intervenes on lossless tracks (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`**, Hi-Res audio, or **Bit-Perfect** mode.
+  - Includes an **off-by-default** **AI Reconstruction (`ANW2`)** option (`>13.5 kHz`) on Android and Windows x64, **clearly labeled as artificial / non-audiophile**, which never intervenes on lossless tracks (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`**, Hi-Res audio, or **Bit-Perfect** mode.
 
 #### Key Audiophile Features
 
 - **Native C++17 Engine (`ARM64 NEON` on Android / `AVX2 & FMA` on Windows x64):**
-  - Real-time in-memory decoding of *lossless*, Hi-Res, **FOLD (`v1.4.2`)**, and **Flex (`.flex`)** formats, featuring **WASAPI Exclusive (Bit-Perfect)** and low-latency **WASAPI Shared** on Windows x64, and direct high-resolution output on Android.
+  - Real-time in-memory decoding of *lossless*, Hi-Res, **FOLD (`v2.0.2` `libfold_c`)**, and **Flex (`.flex`)** formats, featuring **WASAPI Exclusive (Bit-Perfect)** and low-latency **WASAPI Shared** on Windows x64, and direct high-resolution output on Android.
 - **Precision Equalizer & Preamp (`Float64`):**
   - **10-band Graphic Equalizer** (`31 Hz – 16 kHz`, `±15.0 dB`) and **Parametric Equalizer** (`up to 32 bands`, *Peaking*, *Low/High Shelf*, *Low/High/Band Pass* filters, `L+R` / `L` / `R` channels, and configurable `Q` factor).
   - **Extended DSP Preamp from `-24.0 dB` to `+24.0 dB`** (`0.5 dB` steps) with **Live Spectrum Panorama**: the waveform and its bars stay centered on their horizontal axis and scale in amplitude proportionally to gain, with a visual clipping/saturation indicator.
   - Dedicated **Tone** controls (*Bass `90 Hz`* / *Treble `10 kHz`*), **phase-coherent M/S Stereo Expansion**, **Balance**, **Mono**, **Tempo (`0.50x–3.00x`)**, **Stereo Reverb**, **Soft Limiter**, **SW/SoX Resampler**, and **12 Dither / Noise Shaping algorithms**.
 - **Bit-Perfect Transparency vs. Optional Synthesis:**
   - In **Bit-Perfect** mode or when playing *lossless* audio (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`**, or **Hi-Res (`>48 kHz` or `≥24-bit`)** streams, the chain remains `100%` free of artificial synthesis.
-  - Exclusively for lossy tracks (`MP3`, `AAC`, `Opus`, `Ogg Vorbis`), the optional **AI Reconstruction** module (disabled by default on Android and explicitly labeled as **artificial / non-audiophile**) estimates high frequencies (`>14 kHz`) with an HD comparative GPU spectrogram.
+  - Exclusively for lossy tracks (`MP3`, `AAC`, `Opus`, `Ogg Vorbis`), the optional **AI Reconstruction** module (disabled by default on Android and Windows x64, explicitly labeled as **artificial / non-audiophile**) estimates high frequencies (`>13.5 kHz`) with an HD comparative spectrogram (`0.0%` CPU when off).
 - **OLED Interface, Library & GPU Visualization:**
   - Dynamic ambient backdrops synced to cover art, continuous **WaveSeekbar** centered beneath Play/Pause, 17+ library categories with smart disc/track-number sorting in **Albums**, synchronized lyrics (`.lrc`), and GPU-reactive visualizers.
 
@@ -59,17 +59,17 @@ Its **C++17** core (`ARM64 NEON` on Android and `AVX2 / FMA` on Windows x64) rea
 ### Ecosystem Technologies: FOLD and Flex (`.flex`)
 
 #### What is FOLD?
-**FOLD (`v1.4.2`)** is our proprietary high-resolution audio folding and transport technology built on **linear-phase QMF subband banks (`768-tap` Kaiser)**, designed to drastically reduce storage footprint while preserving maximum sonic fidelity. **It is already running natively and stably inside AUDIM**, allowing tracks to be compressed/folded and **unfolded in real time back to their original resolution** across the full supported range:
+**FOLD (`v2.0.2`, `libfold_c`)** is our proprietary high-resolution audio folding and transport technology built on **linear-phase QMF subband banks (`768-tap` Kaiser)**, designed to drastically reduce storage footprint while preserving maximum sonic fidelity. **It is already running natively and stably inside AUDIM** (`Classic` and `Ultra / FHB1` profiles, backwards-compatible with `v1.4.2`), allowing tracks to be compressed/folded and **unfolded in real time back to their original resolution** across the full supported range:
 
-- **CD Quality (`FOLD-CD` / `FOLD-CD Ultra`):** **`44.1 kHz / 16-bit`** (and `48 kHz` base carrier), restoring the encoded dynamic range over standard containers.
+- **CD Quality (`FOLD-CD` / `FOLD-CD Ultra`):** **`44.1 kHz / 16-bit`** (and `48 kHz` base carrier) with a **160-tap Kaiser Sinc** polyphase resampler stable at `0 dBFS`, restoring the encoded dynamic range over standard containers.
 - **High-Resolution & Ultra-High-Rate PCM (`44.1 kHz – 768 kHz`, `1x–16x` scale):** native unfolding across **`44.1 / 48 / 88.2 / 96 / 176.4 / 192 kHz` (`1x–4x`)**, **`352.8 / 384 kHz` (`8x`)**, and **`705.6 / 768 kHz` (`16x`)** in **`16`, `24`, and `32-bit` (Integer & `IEEE Float`)**, covering both the **`44.1 kHz`** and **`48 kHz`** clock families.
 
-> **On-device encoder & standalone PC suite:** **FOLD `v1.4.2` is already operational in AUDIM** for both encoding and real-time unfolding during playback. Although the **standalone FOLD suite for PC** has not yet been released to the public, **AUDIM on Android already includes an integrated on-device Audio → FOLD encoder** (compatible with **`FLAC`**, **`WAV`**, **`AIFF`**, and **`ALAC / M4A`**).
+> **On-device encoder & standalone PC suite:** **FOLD `v2.0.2` is already operational in AUDIM** for both encoding and real-time unfolding during playback. Although the **standalone FOLD suite for PC** has not yet been released to the public, **AUDIM on Android already includes an integrated on-device Audio → FOLD encoder** (compatible with **`FLAC`**, **`WAV`**, **`AIFF`**, and **`ALAC / M4A`**).
 
-#### What is Flex (`.flex`)? — *Experimental / In Development*
-**Flex (`.flex` / `FLX1`)** is the ecosystem's hybrid perceptual and parametric format (with an `O(1)` instant seek table, *gapless* playback, and embedded cover art/metadata), currently **experimental and under active development** inside AUDIM. It is designed to compress tracks into a much lighter file and decode them in real time during playback via an `MDCT/PVQ` base band + `QMF` subband stages.
+#### What is Flex (`.flex`)? — *48 kHz • up to 512 kbps*
+**Flex (`.flex` / `FLX1`, `v2.0.2`)** is the ecosystem's hybrid perceptual and parametric format (with an `O(1)` instant seek table, *gapless* playback, and embedded cover art/metadata), operating natively with a clean **`48 kHz` ceiling at up to `512 kbps`** (no spectral holes) and **native Android `.flex` file-opening intent filters** (cold and warm launch). It is designed to compress tracks into a much lighter file and decode them in real time during playback via an `MDCT/PVQ` base band + `QMF` subband stages.
 
-> **Current status:** **`.flex` (`FLX1`) is marked as experimental / in development.** Unlike an uncompressed **`WAV`** file—which stores raw PCM samples with no perceptual quantization—**`.flex`** is still evolving in terms of tuning, profile behavior, and fidelity targets, so it does not replace bit-exact lossless masters (`WAV`, `FLAC`, `FOLD`) while development continues.
+> **Note:** As a perceptual format, **`.flex` (`FLX1`)** does not replace uncompressed bit-exact lossless masters (`WAV`, `FLAC`, `FOLD`) when archival bit-identity is required.
 
 ---
 
@@ -122,23 +122,23 @@ Su núcleo **C++17** (`ARM64 NEON` en Android y `AVX2 / FMA` en Windows x64) lee
 #### Compatibilidad Real de Formatos
 
 - **Sin pérdidas / PCM Hi-Res y calidad CD:**
-  - Soporte nativo completo para **`FLAC`** (compresión sin pérdidas con decodificación bit-exacta a su resolución PCM original), **`WAV`** (`RIFF` / `RF64`), **`ALAC`** (`.m4a`) y **`AIFF`** (además de **DSD** `.dsf`, y `.dff` en Android), junto con los formatos propios del ecosistema **FOLD (`v1.4.2`)** y **Flex (`.flex` / `FLX1`)**.
-  - Manejo fluido de másteres pesados de gran tamaño en **`16 / 24 / 32 bits`** (entero e `IEEE Float`) y altas frecuencias de muestreo.
+  - Soporte nativo completo para **`FLAC`** (compresión sin pérdidas con decodificación bit-exacta a su resolución PCM original), **`WAV`** (`RIFF` / `RF64`), **`ALAC`** (`.m4a`) y **`AIFF`** (además de **DSD** `.dsf`, y `.dff` en Android), junto con los formatos propios del ecosistema **FOLD (`v2.0.2`)** y **Flex (`.flex` / `FLX1`, `48 kHz / hasta 512 kbps`)**.
+  - Manejo fluido de másteres pesados de gran tamaño en **`16 / 24 / 32 bits`** (entero e `IEEE Float`) y altas frecuencias de muestreo (`44.1–768 kHz`).
 - **Formatos con pérdida estándar:**
   - Soporte nativo para **`MP3`**, **`AAC`**, **`Opus`** y **`Ogg Vorbis`**.
-  - Incluye en Android una opción **desactivada por defecto** de **Reconstrucción IA** (`>14 kHz`), **claramente marcada como artificial / no audiófila**, que jamás interviene sobre pistas sin pérdidas (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`**, audio Hi-Res ni modo **Bit-Perfect**.
+  - Incluye en Android y Windows x64 una opción **desactivada por defecto** de **Reconstrucción IA (`ANW2`)** (`>13.5 kHz`), **claramente marcada como artificial / no audiófila**, que jamás interviene sobre pistas sin pérdidas (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`**, audio Hi-Res ni modo **Bit-Perfect**.
 
 #### Características Audiófilas Principales
 
 - **Motor Nativo C++17 (`ARM64 NEON` en Android / `AVX2 & FMA` en Windows x64):**
-  - Decodificación en tiempo real de formatos *lossless*, Hi-Res, **FOLD (`v1.4.2`)** y **Flex (`.flex`)** directamente en memoria, con **WASAPI Exclusivo (Bit-Perfect)** y **WASAPI Compartido de baja latencia** en Windows x64, y salida directa de alta resolución en Android.
+  - Decodificación en tiempo real de formatos *lossless*, Hi-Res, **FOLD (`v2.0.2` `libfold_c`)** y **Flex (`.flex`)** directamente en memoria, con **WASAPI Exclusivo (Bit-Perfect)** y **WASAPI Compartido de baja latencia** en Windows x64, y salida directa de alta resolución en Android.
 - **Ecualizador & Preamplificador de Precisión (`Float64`):**
   - **Ecualizador Gráfico de 10 bandas** (`31 Hz – 16 kHz`, `±15.0 dB`) y **Ecualizador Paramétrico** (`hasta 32 bandas`, filtros *Peaking*, *Low/High Shelf*, *Low/High/Band Pass*, canales `L+R` / `L` / `R` y factor `Q` configurable).
   - **Preamplificador DSP ampliado de `-24.0 dB` a `+24.0 dB`** (pasos de `0.5 dB`) con **Panorama de Espectro en Vivo**: la onda y sus barras permanecen centradas en su eje horizontal y escalan su amplitud de forma proporcional a la ganancia, con indicador visual de saturación/clipping.
   - Controles dedicados de **Tono** (*Graves `90 Hz`* / *Agudos `10 kHz`*), **Expansión Estéreo M/S coherente en fase**, **Balance**, **Mono**, **Tempo (`0.50x–3.00x`)**, **Reverberación estéreo**, **Limitador suave**, **Remuestreador SW/SoX** y **12 algoritmos de Dither / Noise Shaping**.
 - **Transparencia Bit-Perfect vs. Síntesis Opcional:**
   - En modo **Bit-Perfect** o al reproducir audio *lossless* (`FLAC`, `WAV`, `ALAC`, `AIFF`, `DSD`), **`FOLD`**, **`.flex`** o flujos **Hi-Res (`>48 kHz` o `≥24-bit`)**, la cadena se mantiene `100 %` libre de síntesis artificial.
-  - Exclusivamente para pistas con pérdida (`MP3`, `AAC`, `Opus`, `Ogg Vorbis`), el módulo opcional de **Reconstrucción IA** (apagado por defecto en Android y señalizado explícitamente como **artificial / no audiófilo**) permite estimar altas frecuencias (`>14 kHz`) con espectrograma comparativo HD en GPU.
+  - Exclusivamente para pistas con pérdida (`MP3`, `AAC`, `Opus`, `Ogg Vorbis`), el módulo opcional de **Reconstrucción IA** (apagado por defecto en Android y Windows x64, señalizado explícitamente como **artificial / no audiófilo**) permite estimar altas frecuencias (`>13.5 kHz`) con espectrograma comparativo HD (`0.0 %` CPU cuando está apagado).
 - **Interfaz OLED, Biblioteca y Visualización GPU:**
   - Fondos ambientales dinámicos sincronizados con la carátula, barra continua **WaveSeekbar** centrada bajo Play/Pausa, 17+ categorías de biblioteca con orden inteligente por número de disco/pista en **Álbumes**, letras sincronizadas (`.lrc`) y visualizadores reactivos en GPU.
 
@@ -147,17 +147,17 @@ Su núcleo **C++17** (`ARM64 NEON` en Android y `AVX2 / FMA` en Windows x64) lee
 ### Tecnologías del Ecosistema: FOLD y Flex (`.flex`)
 
 #### ¿Qué es FOLD?
-**FOLD (`v1.4.2`)** es nuestra tecnología propia de plegado y transporte de audio de alta resolución mediante bancos subbanda **QMF de fase lineal (`768 taps` Kaiser)**, diseñada para reducir drásticamente el peso de almacenamiento preservando la máxima fidelidad sonora. **Actualmente ya funciona de forma nativa y estable dentro de AUDIM**, permitiendo comprimir/plegar pistas y **desplegarlas (*unfold*) en tiempo real de vuelta a su resolución original** en todo el rango soportado:
+**FOLD (`v2.0.2`, `libfold_c`)** es nuestra tecnología propia de plegado y transporte de audio de alta resolución mediante bancos subbanda **QMF de fase lineal (`768 taps` Kaiser)**, diseñada para reducir drásticamente el peso de almacenamiento preservando la máxima fidelidad sonora. **Actualmente ya funciona de forma nativa y estable dentro de AUDIM** (perfiles `Classic` y `Ultra / FHB1`, compatible hacia atrás con `v1.4.2`), permitiendo comprimir/plegar pistas y **desplegarlas (*unfold*) en tiempo real de vuelta a su resolución original** en todo el rango soportado:
 
-- **Calidad CD (`FOLD-CD` / `FOLD-CD Ultra`):** **`44.1 kHz / 16-bit`** (y portadora base `48 kHz`), restaurando el rango dinámico codificado sobre contenedores estándar.
+- **Calidad CD (`FOLD-CD` / `FOLD-CD Ultra`):** **`44.1 kHz / 16-bit`** (y portadora base `48 kHz`) con remuestreador polifásico **Kaiser Sinc `160 taps`** estable a `0 dBFS`, restaurando el rango dinámico codificado sobre contenedores estándar.
 - **PCM de Alta y Ultra Alta Resolución (`44.1 kHz – 768 kHz`, escala `1x–16x`):** despliegue nativo en **`44.1 / 48 / 88.2 / 96 / 176.4 / 192 kHz` (`1x–4x`)**, **`352.8 / 384 kHz` (`8x`)** y **`705.6 / 768 kHz` (`16x`)** en **`16`, `24` y `32 bits` (Entero e `IEEE Float`)**, cubriendo por completo las familias de reloj de **`44.1 kHz`** y **`48 kHz`**.
 
-> **Codificador integrado y suite independiente para PC:** **FOLD `v1.4.2` ya está operativo en AUDIM** tanto para codificar como para desplegar audio en tiempo real durante la reproducción. Aunque la **suite independiente de FOLD para PC** aún no ha sido liberada al público, **AUDIM en Android ya incluye un codificador Audio → FOLD integrado en el dispositivo** (compatible con **`FLAC`**, **`WAV`**, **`AIFF`** y **`ALAC / M4A`**).
+> **Codificador integrado y suite independiente para PC:** **FOLD `v2.0.2` ya está operativo en AUDIM** tanto para codificar como para desplegar audio en tiempo real durante la reproducción. Aunque la **suite independiente de FOLD para PC** aún no ha sido liberada al público, **AUDIM en Android ya incluye un codificador Audio → FOLD integrado en el dispositivo** (compatible con **`FLAC`**, **`WAV`**, **`AIFF`** y **`ALAC / M4A`**).
 
-#### ¿Qué es Flex (`.flex`)? — *Experimental / En Desarrollo*
-**Flex (`.flex` / `FLX1`)** es el formato híbrido perceptual y paramétrico del ecosistema (con tabla de búsqueda instantánea `O(1)`, reproducción *gapless* y carátulas/metadatos embebidos), actualmente en estado **experimental y en desarrollo activo** dentro de AUDIM. Está diseñado para comprimir canciones en archivos muchísimo más ligeros y decodificarlos en tiempo real durante la reproducción mediante una banda base `MDCT/PVQ` + etapas subbanda `QMF`.
+#### ¿Qué es Flex (`.flex`)? — *48 kHz • hasta 512 kbps*
+**Flex (`.flex` / `FLX1`, `v2.0.2`)** es el formato híbrido perceptual y paramétrico del ecosistema (con tabla de búsqueda instantánea `O(1)`, reproducción *gapless* y carátulas/metadatos embebidos), operando nativamente con techo limpio en **`48 kHz` hasta `512 kbps`** (sin huecos espectrales) y **asociación nativa de archivos `.flex` en Android** (`ACTION_VIEW` en frío y caliente). Está diseñado para comprimir canciones en archivos muchísimo más ligeros y decodificarlos en tiempo real durante la reproducción mediante una banda base `MDCT/PVQ` + etapas subbanda `QMF`.
 
-> **Estado actual:** **`.flex` (`FLX1`) está marcado como experimental / en desarrollo.** A diferencia de un archivo **`WAV`** sin comprimir —que almacena las muestras PCM crudas sin cuantización perceptual—, **`.flex`** continúa evolucionando en ajuste, comportamiento de perfiles y objetivos de fidelidad, por lo que no sustituye a los másteres *lossless* bit-exactos (`WAV`, `FLAC`, `FOLD`) mientras sigue su desarrollo.
+> **Nota:** Al ser un formato perceptual, **`.flex` (`FLX1`)** no sustituye a los másteres *lossless* bit-exactos (`WAV`, `FLAC`, `FOLD`) cuando se busca identidad de bits de archivo.
 
 ---
 
@@ -202,6 +202,6 @@ Queda prohibida la ingeniería inversa, descompilación, desensamblado, evasión
 <div align="center">
 
 **AUDIM** · *Hi-Res Audio Player for Android & Windows*  
-*Native C++17 Engine (`FOLD v1.4.2`) · Copyright © 2026 YayanOG*
+*Native C++17 Engine (`FOLD v2.0.2`) · Copyright © 2026 YayanOG*
 
 </div>
