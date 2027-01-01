@@ -9,7 +9,7 @@
 ### Native Hi-Res Audio Player for Android & Windows · `FOLD v2.0.2` Engine
 
 <p>
-  <img src="https://img.shields.io/badge/Version-v1.3.1-00E676?style=for-the-badge" alt="AUDIM v1.3.1" />
+  <img src="https://img.shields.io/badge/Version-v1.4.0-00E676?style=for-the-badge" alt="AUDIM v1.4.0" />
   <img src="https://img.shields.io/badge/FOLD%20Engine-v2.0.2-00E5FF?style=for-the-badge" alt="FOLD Engine v2.0.2" />
   <img src="https://img.shields.io/badge/Android-ARM64%20NEON-18191C?style=for-the-badge&logo=android&logoColor=00E676" alt="Android ARM64 NEON" />
   <img src="https://img.shields.io/badge/Windows-x64%20WASAPI%20Exclusive-18191C?style=for-the-badge&logo=windows&logoColor=00E5FF" alt="Windows x64 WASAPI Exclusive" />
@@ -76,19 +76,19 @@ Its **C++17** core (`ARM64 NEON` on Android and `AVX2 / FMA` on Windows x64) rea
 
 ---
 
-### Quick Installation (`v1.3.1`)
+### Quick Installation (`v1.4.0`)
 
-> **Recommendation:** If you want to experience **AUDIM** at its best, we strongly recommend trying **Android `v1.3.1`** over the Windows build first—it is the most complete, polished, and feature-rich version of the player.
+> **Recommendation:** If you want to experience **AUDIM** at its best, we strongly recommend trying **Android `v1.4.0`** over the Windows build first—it is the most complete, polished, and feature-rich version of the player.
 
 Visit the **[Releases](https://github.com/YayanOG/AUDIM-Releases/releases/latest)** tab and download the package for your platform:
 
-#### Android (`AUDIM-v1.3.1.apk`) — Recommended
-1. Download **`AUDIM-v1.3.1.apk`** on your Android phone or DAP (`arm64-v8a`, 64-bit Android).
+#### Android (`AUDIM-v1.4.0.apk`) — Recommended
+1. Download **`AUDIM-v1.4.0.apk`** on your Android phone or DAP (`arm64-v8a`, 64-bit Android).
 2. Open it from your device's file manager and allow installation from this source if prompted by the system.
 3. Grant audio storage read permission and select your music folders under **Library → Folders**.
 
-#### Windows x64 (`AUDIM-v1.3.1-Windows-x64-Setup.exe` / `.msi`)
-1. Download **`AUDIM-v1.3.1-Windows-x64-Setup.exe`** (recommended installer) or **`AUDIM-v1.3.1-Windows-x64.msi`**.
+#### Windows x64 (`AUDIM-v1.4.0-Windows-x64-Setup.exe` / `.msi`)
+1. Download **`AUDIM-v1.4.0-Windows-x64-Setup.exe`** (recommended installer) or **`AUDIM-v1.4.0-Windows-x64.msi`**.
 2. Run the installer and follow the on-screen wizard.
 3. Open **AUDIM**, add your music folders, and select **WASAPI Exclusive** in **Settings → Audio → Output** for bit-exact playback to your DAC.
 
@@ -167,19 +167,19 @@ Su núcleo **C++17** (`ARM64 NEON` en Android y `AVX2 / FMA` en Windows x64) lee
 
 ---
 
-### Instalación Rápida (`v1.3.1`)
+### Instalación Rápida (`v1.4.0`)
 
-> **Recomendación:** Si quieres probar **AUDIM** en su mejor versión, te recomendamos encarecidamente probar **Android `v1.3.1`** por encima de la versión de Windows, ya que ofrece la experiencia más completa, pulida y avanzada del reproductor.
+> **Recomendación:** Si quieres probar **AUDIM** en su mejor versión, te recomendamos encarecidamente probar **Android `v1.4.0`** por encima de la versión de Windows, ya que ofrece la experiencia más completa, pulida y avanzada del reproductor.
 
 Visita la pestaña **[Releases](https://github.com/YayanOG/AUDIM-Releases/releases/latest)** y descarga el paquete correspondiente a tu plataforma:
 
-#### Android (`AUDIM-v1.3.1.apk`) — Recomendado
-1. Descarga **`AUDIM-v1.3.1.apk`** en tu teléfono o DAP Android (`arm64-v8a`, Android 64-bit).
+#### Android (`AUDIM-v1.4.0.apk`) — Recomendado
+1. Descarga **`AUDIM-v1.4.0.apk`** en tu teléfono o DAP Android (`arm64-v8a`, Android 64-bit).
 2. Ábrelo desde el gestor de archivos del dispositivo y autoriza la instalación de aplicaciones de origen conocido si el sistema lo solicita.
 3. Concede permiso de lectura de almacenamiento de audio y selecciona tus carpetas de música en **Biblioteca → Carpetas**.
 
-#### Windows x64 (`AUDIM-v1.3.1-Windows-x64-Setup.exe` / `.msi`)
-1. Descarga **`AUDIM-v1.3.1-Windows-x64-Setup.exe`** (instalador recomendado) o **`AUDIM-v1.3.1-Windows-x64.msi`**.
+#### Windows x64 (`AUDIM-v1.4.0-Windows-x64-Setup.exe` / `.msi`)
+1. Descarga **`AUDIM-v1.4.0-Windows-x64-Setup.exe`** (instalador recomendado) o **`AUDIM-v1.4.0-Windows-x64.msi`**.
 2. Ejecuta el instalador y sigue el asistente en pantalla.
 3. Abre **AUDIM**, agrega tus carpetas de música y elige **WASAPI Exclusivo** en **Ajustes → Audio → Salida** para reproducción bit-exacta hacia tu DAC.
 
