@@ -9,7 +9,7 @@
 ### Native Hi-Res Audio Player for Android & Windows · `FOLD v2.0.2` Engine
 
 <p>
-  <img src="https://img.shields.io/badge/Version-v1.4.0-00E676?style=for-the-badge" alt="AUDIM v1.4.0" />
+  <img src="https://img.shields.io/badge/Version-v1.4.1-00E676?style=for-the-badge" alt="AUDIM v1.4.1" />
   <img src="https://img.shields.io/badge/FOLD%20Engine-v2.0.2-00E5FF?style=for-the-badge" alt="FOLD Engine v2.0.2" />
   <img src="https://img.shields.io/badge/Android-ARM64%20NEON-18191C?style=for-the-badge&logo=android&logoColor=00E676" alt="Android ARM64 NEON" />
   <img src="https://img.shields.io/badge/Windows-x64%20WASAPI%20Exclusive-18191C?style=for-the-badge&logo=windows&logoColor=00E5FF" alt="Windows x64 WASAPI Exclusive" />
@@ -76,21 +76,39 @@ Its **C++17** core (`ARM64 NEON` on Android and `AVX2 / FMA` on Windows x64) rea
 
 ---
 
-### Quick Installation (`v1.4.0`)
+### Release Notes (`v1.3.0` – `v1.4.1`)
 
-> **Recommendation:** If you want to experience **AUDIM** at its best, we strongly recommend trying **Android `v1.4.0`** over the Windows build first—it is the most complete, polished, and feature-rich version of the player.
+- **`v1.4.1` — WaveSeekbar Stabilization, Instant Seeking & QA Hardening:** Stabilized `WaveSeekbar` waveform geometry (clamped `[0, 1]` buckets, synced layout dimensions, deterministic paths, strict `LTR` across all 33 languages), instant low-latency seeking & scrubbing with coalesced drag input, fast buffer/sink flush, and micro-crossfade ramp across `FLAC`, `WAV`, `MP3`, `FOLD`, and `.flex`, expanded Rust property-based fuzzing + `5,000+` action chaos verification, and complete localized in-app Release Notes across all 33 languages on Android & Windows.
+- **`v1.4.0` — Shared `audim-core` Rust Engine, Embedded Lyrics & Performance:** Shared `audim-core` Rust library on Android & Windows for unified metadata, `FOLD`/`.flex` header parsing, native embedded lyrics (`USLT`/`SYLT` LRC, Vorbis, MP4), bounded `256px`/`1024px` artwork cache, persistent SQLite real waveform cache, major Android CPU/memory/EGL optimizations, and reliable `.flex` encoding under Scoped Storage.
+- **`v1.3.1` — Graphic EQ Fix, Battery Optimizations & Smart Sleep Timer:** Fixed default Graphic EQ preset mode classification, faster Hi-Res `FLAC` (`192 kHz`) seeking, foreground-gated telemetry/spectrogram/spectrum updates for lower idle CPU/battery usage, complete Sleep Timer with 5-second fade-out & End-of-Track, automatic EQ per output device, full DSP JSON backup restore, strict Bit-Perfect ReplayGain bypass on Windows, and refined singular/plural across 33 languages.
+- **`v1.3.0` — `.flex` Encoder, 33 Languages, AMOLED Pure Black & Library Polish:** Built-in non-destructive `.flex` lossy encoder (`96–512 kbps`, `48 kHz` ceiling), 33-language i18n with native endonym picker & strict `LTR` audio/DSP visuals, optional AMOLED Pure Black mode (`#000000`), spacious Library redesign, and repaired deleted-file pruning preserving unmounted drives.
+
+---
+
+### Quick Installation (`v1.4.1`)
+
+> **Recommendation:** If you want to experience **AUDIM** at its best, we strongly recommend trying **Android `v1.4.1`** over the Windows build first—it is the most complete, polished, and feature-rich version of the player.
 
 Visit the **[Releases](https://github.com/YayanOG/AUDIM-Releases/releases/latest)** tab and download the package for your platform:
 
-#### Android (`AUDIM-v1.4.0.apk`) — Recommended
-1. Download **`AUDIM-v1.4.0.apk`** on your Android phone or DAP (`arm64-v8a`, 64-bit Android).
+#### Android (`AUDIM-v1.4.1.apk`) — Recommended
+1. Download **`AUDIM-v1.4.1.apk`** on your Android phone or DAP (`arm64-v8a`, 64-bit Android).
 2. Open it from your device's file manager and allow installation from this source if prompted by the system.
 3. Grant audio storage read permission and select your music folders under **Library → Folders**.
 
-#### Windows x64 (`AUDIM-v1.4.0-Windows-x64-Setup.exe` / `.msi`)
-1. Download **`AUDIM-v1.4.0-Windows-x64-Setup.exe`** (recommended installer) or **`AUDIM-v1.4.0-Windows-x64.msi`**.
+#### Windows x64 (`AUDIM-v1.4.1-Windows-x64-Setup.exe` / `.msi`)
+1. Download **`AUDIM-v1.4.1-Windows-x64-Setup.exe`** (recommended installer) or **`AUDIM-v1.4.1-Windows-x64.msi`**.
 2. Run the installer and follow the on-screen wizard.
 3. Open **AUDIM**, add your music folders, and select **WASAPI Exclusive** in **Settings → Audio → Output** for bit-exact playback to your DAC.
+
+#### SHA-256 Verification (`v1.4.1`)
+
+| File | SHA-256 |
+| :--- | :--- |
+| `AUDIM-v1.4.1.apk` | `8d68db4490cbe9ea7a4d9d38ff536a747a3c7bcb32c1c7d51fa45f8e1652e931` |
+| `AUDIM-v1.4.1-universal.apk` | `0fb4200cf8e424b1a0446c991f02d155bdb27671e694afe4fb52898674247bb3` |
+| `AUDIM-v1.4.1-Windows-x64-Setup.exe` | `f371ddd26aab8e872af96cb998341f27071ca746704328260b0f3cef5e85345f` |
+| `AUDIM-v1.4.1-Windows-x64.msi` | `02eb3217bebebb8d6107250daff9eec3b002e7a74d0d9746f588d79992365935` |
 
 ---
 
@@ -167,21 +185,39 @@ Su núcleo **C++17** (`ARM64 NEON` en Android y `AVX2 / FMA` en Windows x64) lee
 
 ---
 
-### Instalación Rápida (`v1.4.0`)
+### Notas de Actualización (`v1.3.0` – `v1.4.1`)
 
-> **Recomendación:** Si quieres probar **AUDIM** en su mejor versión, te recomendamos encarecidamente probar **Android `v1.4.0`** por encima de la versión de Windows, ya que ofrece la experiencia más completa, pulida y avanzada del reproductor.
+- **`v1.4.1` — Estabilización de `WaveSeekbar`, Búsqueda Instantánea y Endurecimiento QA:** Geometría de `WaveSeekbar` estabilizada (bloques acotados `[0, 1]`, dimensiones sincronizadas, trazados deterministas y dirección estricta `LTR` en los 33 idiomas), búsqueda y arrastre instantáneos de baja latencia con fusión de gestos, vaciado rápido de búfer y rampa de micro-crossfade en `FLAC`, `WAV`, `MP3`, `FOLD` y `.flex`, pruebas fuzz en Rust + verificación de caos de `5.000+` acciones, y Notas de actualización localizadas en los 33 idiomas en Android y Windows.
+- **`v1.4.0` — Motor Rust `audim-core` Compartido, Letras Incrustadas y Rendimiento:** Librería Rust compartida `audim-core` en Android y Windows para metadatos unificados, cabeceras `FOLD`/`.flex`, extracción nativa de letras (`USLT`/`SYLT` LRC, Vorbis, MP4), caché acotada de carátulas `256px`/`1024px`, caché SQLite de forma de onda real, optimizaciones de CPU/memoria/EGL en Android y codificación `.flex` confiable bajo Scoped Storage.
+- **`v1.3.1` — Corrección EQ Gráfico, Optimización de Batería y Temporizador Inteligente:** Clasificación corregida del EQ Gráfico predeterminado, búsqueda rápida en `FLAC` Hi-Res (`192 kHz`), telemetría/espectrograma/espectro limitados al primer plano para menor consumo de CPU y batería, Temporizador con fade-out de 5 s y Fin de pista, auto-EQ por salida, restauración DSP completa en respaldo JSON, bypass estricto de ReplayGain en Bit-Perfect en Windows y pluralización refinada en 33 idiomas.
+- **`v1.3.0` — Codificador `.flex`, 33 Idiomas, AMOLED Negro Puro y Biblioteca:** Codificador integrado no destructivo `.flex` (`96–512 kbps`, techo `48 kHz`), internacionalización en 33 idiomas con selector nativo y preservación `LTR` en audio/DSP, modo opcional AMOLED Negro Puro (`#000000`), biblioteca más espaciosa y purga de archivos eliminados reparada preservando unidades desmontadas.
+
+---
+
+### Instalación Rápida (`v1.4.1`)
+
+> **Recomendación:** Si quieres probar **AUDIM** en su mejor versión, te recomendamos encarecidamente probar **Android `v1.4.1`** por encima de la versión de Windows, ya que ofrece la experiencia más completa, pulida y avanzada del reproductor.
 
 Visita la pestaña **[Releases](https://github.com/YayanOG/AUDIM-Releases/releases/latest)** y descarga el paquete correspondiente a tu plataforma:
 
-#### Android (`AUDIM-v1.4.0.apk`) — Recomendado
-1. Descarga **`AUDIM-v1.4.0.apk`** en tu teléfono o DAP Android (`arm64-v8a`, Android 64-bit).
+#### Android (`AUDIM-v1.4.1.apk`) — Recomendado
+1. Descarga **`AUDIM-v1.4.1.apk`** en tu teléfono o DAP Android (`arm64-v8a`, Android 64-bit).
 2. Ábrelo desde el gestor de archivos del dispositivo y autoriza la instalación de aplicaciones de origen conocido si el sistema lo solicita.
 3. Concede permiso de lectura de almacenamiento de audio y selecciona tus carpetas de música en **Biblioteca → Carpetas**.
 
-#### Windows x64 (`AUDIM-v1.4.0-Windows-x64-Setup.exe` / `.msi`)
-1. Descarga **`AUDIM-v1.4.0-Windows-x64-Setup.exe`** (instalador recomendado) o **`AUDIM-v1.4.0-Windows-x64.msi`**.
+#### Windows x64 (`AUDIM-v1.4.1-Windows-x64-Setup.exe` / `.msi`)
+1. Descarga **`AUDIM-v1.4.1-Windows-x64-Setup.exe`** (instalador recomendado) o **`AUDIM-v1.4.1-Windows-x64.msi`**.
 2. Ejecuta el instalador y sigue el asistente en pantalla.
 3. Abre **AUDIM**, agrega tus carpetas de música y elige **WASAPI Exclusivo** en **Ajustes → Audio → Salida** para reproducción bit-exacta hacia tu DAC.
+
+#### Verificación SHA-256 (`v1.4.1`)
+
+| Archivo | SHA-256 |
+| :--- | :--- |
+| `AUDIM-v1.4.1.apk` | `8d68db4490cbe9ea7a4d9d38ff536a747a3c7bcb32c1c7d51fa45f8e1652e931` |
+| `AUDIM-v1.4.1-universal.apk` | `0fb4200cf8e424b1a0446c991f02d155bdb27671e694afe4fb52898674247bb3` |
+| `AUDIM-v1.4.1-Windows-x64-Setup.exe` | `f371ddd26aab8e872af96cb998341f27071ca746704328260b0f3cef5e85345f` |
+| `AUDIM-v1.4.1-Windows-x64.msi` | `02eb3217bebebb8d6107250daff9eec3b002e7a74d0d9746f588d79992365935` |
 
 ---
 
